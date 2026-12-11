@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>reen's safe space 🫧</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #dbeafe 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #1e3a8a;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating Bubbles Container */
+    .bubbles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -100px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(147, 197, 253, 0.35));
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.6);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      50% {
+        transform: translateY(-55vh) translateX(20px) scale(1);
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(-15px) scale(1.05);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 3px solid #93c5fd;
+      border-radius: 24px;
+      padding: 30px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.15);
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid #60a5fa;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin: 5px 0;
+      color: #2563eb;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    .btn {
+      display: block;
+      background: #60a5fa;
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 14px;
+      font-weight: 700;
+      margin: 10px 0;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      transition: transform 0.15s, background 0.15s;
+      box-sizing: border-box;
+    }
+
+    .btn:hover {
+      background: #3b82f6;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: white;
+      color: #2563eb;
+      border: 2px solid #93c5fd;
+    }
+
+    .btn-outline:hover {
+      background: #eff6ff;
+    }
+
+    #vibe-box {
+      margin-top: 15px;
+      padding: 12px;
+      background: #f0f9ff;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+      border: 1px dashed #7dd3fc;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Bubbles Layer -->
+  <div class="bubbles" id="bubbles"></div>
+
+  <div class="card">
+    <img class="avatar" src="https://github.com" alt="reen avatar" />
+    <h1>reen's safe space 🍓</h1>
+    <p class="subtitle">she/her • digital & AI intern 💻✨</p>
+
+    <div class="tags">
+      <span class="tag">🍭 TWICE enthusiast</span>
+      <span class="tag">💙 TAWOG fan</span>
+      <span class="tag">🌶️ spicy food yum</span>
+    </div>
+
+    <a class="btn" href="https://github.com" target="_blank">✨ visit my github profile</a>
+    <button class="btn btn-outline" onclick="pickVibe()">🎲 random twice / food mood</button>
+
+    <div id="vibe-box"></div>
+  </div>
+
+  <script>
+    // Generate Floating Bubbles
+    const bubblesContainer = document.getElementById("bubbles");
+    for (let i = 0; i < 18; i++) {
+      const bubble = document.createElement("div");
+      bubble.classList.add("bubble");
+      const size = Math.random() * 45 + 15; // saiz antara 15px - 60px
+      bubble.style.width = size + "px";
+      bubble.style.height = size + "px";
+      bubble.style.left = Math.random() * 100 + "vw";
+      bubble.style.animationDuration = (Math.random() * 8 + 7) + "s";
+      bubble.style.animationDelay = (Math.random() * 6) + "s";
+      bubblesContainer.appendChild(bubble);
+    }
+
+    // Randomizer Button
+    const vibes = [
+      "🍭 Song mood: TWICE - What is Love? 💖",
+      "🌶️ Lunch idea: Samyang Carbonara + Iced Matcha 🥤",
+      "💙 TAWOG episode mood: The Shell / The Origins 🐟",
+      "🍭 Song mood: TWICE - Alcohol-Free 🍹",
+      "🍜 Lunch idea: Ayam Gepuk Pedas Berapi 🔥",
+      "✨ Reminder: You're doing great today, intern! 💻"
+    ];
+    function pickVibe() {
+      const box = document.getElementById("vibe-box");
+      const random = vibes[Math.floor(Math.random() * vibes.length)];
+      box.style.display = "block";
+      box.innerText = random;
+    }
+  </script>
+</body>
+</html>
